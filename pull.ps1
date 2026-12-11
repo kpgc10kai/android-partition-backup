@@ -5,6 +5,10 @@ param(
 
 $ErrorActionPreference = "Stop"
 
+if (Test-Path $Destination) {
+    throw "Destination already exists: $Destination. Choose a new directory."
+}
+
 Write-Host "Pulling $Source to $Destination"
 adb pull $Source $Destination
 if ($LASTEXITCODE -ne 0) {
